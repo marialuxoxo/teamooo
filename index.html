@@ -602,7 +602,7 @@ function renderOverview(){
   $('kpis').innerHTML=[
     ['acc',num(v.left),`Urlaubstage übrig ${y}`+(v.pend?` · ${num(v.pend)} beantragt`:'')],
     ['',hm(w.ist),`Stunden diese Woche · Soll ${hm(w.soll)}`],
-    ['',nextH?fmt(nextH[0],{day:'numeric',month:'short'}):'–',nextH?esc(nextH[1]):'Nächster Feiertag'],
+    ['',nextH?fmt(nextH[0],{day:'numeric',month:'short'}):'–',nextH?(()=>{const n=Math.round((pd(nextH[0])-pd(t))/864e5);return`Nächster freier Tag: ${esc(nextH[1])} · ${n===0?'heute':n===1?'morgen':'in '+n+' Tagen'}`})():'Nächster Feiertag'],
     ['',away.length,away.length?'Heute abwesend: '+away.map(i=>esc(name(i))).join(', '):'Heute abwesend']
   ].map(([c,b,s])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
   renderCal();renderTodo();renderNews();
