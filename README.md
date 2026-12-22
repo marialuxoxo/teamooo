@@ -29,15 +29,26 @@ Sie läuft als Artefakt auf claude.ai und nutzt dessen Schnittstellen über `win
 
 ## Maskottchen
 
-Die Teamooo-Kuh liegt in [`maskottchen/`](maskottchen/), jeweils als SVG (skaliert ohne Qualitätsverlust) und als PNG mit transparentem Hintergrund (1024 px breit):
+Die Teamooo-Kuh ist ein 3D-Modell aus [Blender](https://www.blender.org/). Die Bilder liegen in [`maskottchen/`](maskottchen/), als PNG mit transparentem Hintergrund (1024 px breit):
 
-| Datei | Pose |
+| Datei | Inhalt |
 |---|---|
-| `kuh` | Grundpose |
-| `kuh-winkt` | winkt |
-| `kuh-muuh-schild` | hält ein „Muuh!“-Schild |
-| `kuh-augen-zu` | Augen zu, z. B. für „Feierabend“ oder den Dunkelmodus |
-| `kuh-kopf` | nur der Kopf, für Logo und Profilbild |
+| `kuh.png` | Grundpose |
+| `kuh-winkt.png` | winkt |
+| `kuh-augen-zu.png` | Augen zu, z. B. für „Feierabend“ |
+| `kuh-kopf.png` | nur der Kopf, für Logo und Profilbild |
+| `kuh-animation.mp4` / `.gif` / `.webm` | 2 Sekunden in Schleife: hüpft, wackelt mit den Ohren, winkt, blinzelt (die WebM-Datei hat einen transparenten Hintergrund) |
+
+Die App nutzt verkleinerte Fassungen aus [`img/`](img/).
 
 Farben: Beige `#f6f0e6`, Apricot `#f59e3b`, Petrol `#2a7fa0`, Braun `#5b4433`.
-Die Schrift auf dem Schild ist [Pacifico](https://fonts.google.com/specimen/Pacifico) – in der PNG-Datei ist sie schon eingebettet, für die SVG-Datei muss sie installiert sein.
+
+### Neu rendern
+
+`maskottchen/kuh_blender.py` baut die Kuh und rendert sie mit Cycles. Es läuft mit Blender oder mit dem Python-Paket `bpy`:
+
+```bash
+python kuh_blender.py -- ausgabe.png still 128 1024 1
+```
+
+Die Werte sind: Ausgabedatei, Pose (`still`, `wave`, `blink` oder `anim`), Samples, Breite in Pixeln und bei `anim` das Einzelbild (1–48).
